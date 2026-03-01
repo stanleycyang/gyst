@@ -24,7 +24,15 @@
     "claude",
     "gpt"
   ],
-  "author": "",
+  "author": "Stanley Yang",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stanleycyang/gyst.git"
+  },
+  "homepage": "https://github.com/stanleycyang/gyst#readme",
+  "bugs": {
+    "url": "https://github.com/stanleycyang/gyst/issues"
+  },
   "license": "MIT",
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.50",
@@ -41,6 +49,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.4.4",
     "@types/node": "^22",
+    "@vitest/coverage-v8": "^2.1.9",
     "tsup": "^8",
     "typescript": "^5",
     "vitest": "^2"

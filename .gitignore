@@ -1,4 +1,10 @@
 node_modules/
 dist/
 .env
+.env.local
 *.tgz
+coverage/
+.next/
+.turbo/
+*.log
+.DS_Store
