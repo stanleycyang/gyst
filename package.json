@@ -1,5 +1,5 @@
 {
-  "name": "gyst",
+  "name": "gyst-ai",
   "version": "0.1.0",
   "description": "Get your sh*t together — AI-powered developer toolkit for your terminal",
   "main": "index.js",
@@ -27,7 +27,7 @@
   "author": "Stanley Yang",
   "repository": {
     "type": "git",
-    "url": "https://github.com/stanleycyang/gyst.git"
+    "url": "git+https://github.com/stanleycyang/gyst.git"
   },
   "homepage": "https://github.com/stanleycyang/gyst#readme",
   "bugs": {
@@ -56,8 +56,13 @@
   },
   "type": "module",
   "bin": {
-    "gyst": "./dist/cli/index.js"
+    "gyst": "dist/cli/index.js"
   },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=20"
   }

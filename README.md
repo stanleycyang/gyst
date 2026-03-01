@@ -61,13 +61,13 @@ $ gyst standup --format slack
 
 ```bash
 # npm
-npm install -g gyst
+npm install -g gyst-ai
 
 # pnpm
-pnpm add -g gyst
+pnpm add -g gyst-ai
 
 # yarn
-yarn global add gyst
+yarn global add gyst-ai
 ```
 
 **Requirements:** Node.js >= 20

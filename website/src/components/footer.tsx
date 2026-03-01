@@ -11,7 +11,7 @@ export function Footer() {
           </div>
           <div className="flex gap-6 text-sm text-muted">
             <a
-              href="https://github.com/user/gyst"
+              href="https://github.com/stanleycyang/gyst"
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-accent"
@@ -19,7 +19,7 @@ export function Footer() {
               GitHub
             </a>
             <a
-              href="https://www.npmjs.com/package/gyst"
+              href="https://www.npmjs.com/package/gyst-ai"
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-accent"
@@ -27,7 +27,7 @@ export function Footer() {
               npm
             </a>
             <a
-              href="https://github.com/user/gyst/issues"
+              href="https://github.com/stanleycyang/gyst/issues"
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-accent"

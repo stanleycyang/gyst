@@ -60,18 +60,18 @@ export function Install() {
             <div className="flex items-center gap-2">
               <div className="flex-1 rounded-lg bg-background border border-border px-4 py-3 font-mono text-sm">
                 <span className="text-muted">$ </span>
-                <span className="text-accent">npm install -g gyst</span>
+                <span className="text-accent">npm install -g gyst-ai</span>
               </div>
               <button
-                onClick={() => copyToClipboard("npm install -g gyst")}
+                onClick={() => copyToClipboard("npm install -g gyst-ai")}
                 className="shrink-0 rounded-lg border border-border px-3 py-3 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
               >
                 {copied ? "Copied!" : "Copy"}
               </button>
             </div>
             <div className="mt-3 flex gap-4 text-xs text-muted">
-              <span>or: <code className="text-accent/80">pnpm add -g gyst</code></span>
-              <span>or: <code className="text-accent/80">yarn global add gyst</code></span>
+              <span>or: <code className="text-accent/80">pnpm add -g gyst-ai</code></span>
+              <span>or: <code className="text-accent/80">yarn global add gyst-ai</code></span>
             </div>
           </div>
 
