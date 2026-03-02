@@ -81,10 +81,15 @@ export function Install() {
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-background font-bold text-sm">
                 2
               </div>
-              <h3 className="text-lg font-semibold text-foreground">Set your API key</h3>
+              <h3 className="text-lg font-semibold text-foreground">Run the setup wizard</h3>
+            </div>
+            <div className="rounded-lg bg-background border border-border px-4 py-3 font-mono text-sm mb-4">
+              <span className="text-muted">$ </span>
+              <span className="text-accent">gyst setup</span>
             </div>
             <p className="text-sm text-muted mb-4">
-              Use an environment variable or save it to config. Pick any supported provider:
+              The interactive wizard walks you through provider selection, API key configuration, and preferences.
+              Or set your key manually:
             </p>
             <div className="space-y-3">
               {providers.map((p) => (
@@ -119,18 +124,22 @@ export function Install() {
               </div>
               <div className="rounded-lg bg-background border border-border px-4 py-2">
                 <span className="text-muted">$ </span>
+                <span className="text-teal-400">gyst commit</span>
+              </div>
+              <div className="rounded-lg bg-background border border-border px-4 py-2">
+                <span className="text-muted">$ </span>
                 <span className="text-green-400">gyst review</span>{" "}
                 <span className="text-foreground">src/ --fix</span>
               </div>
               <div className="rounded-lg bg-background border border-border px-4 py-2">
                 <span className="text-muted">$ </span>
-                <span className="text-red-400">gyst wtf</span>{" "}
-                <span className="text-foreground">&quot;ECONNREFUSED 127.0.0.1:5432&quot;</span>
+                <span className="text-indigo-400">gyst pr</span>{" "}
+                <span className="text-foreground">--copy</span>
               </div>
               <div className="rounded-lg bg-background border border-border px-4 py-2">
                 <span className="text-muted">$ </span>
-                <span className="text-violet-400">gyst standup</span>{" "}
-                <span className="text-foreground">--format slack</span>
+                <span className="text-red-400">gyst wtf</span>{" "}
+                <span className="text-foreground">&quot;ECONNREFUSED 127.0.0.1:5432&quot;</span>
               </div>
             </div>
           </div>

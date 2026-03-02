@@ -35,6 +35,12 @@ export function setApiKey(provider: string, key: string): void {
   saveConfig(config);
 }
 
+export function hasAnyApiKey(): boolean {
+  const config = getConfig();
+  if (!config.keys) return false;
+  return Object.values(config.keys).some(Boolean);
+}
+
 function ensureConfigDir(): void {
   mkdirSync(CONFIG_DIR, { recursive: true });
 }

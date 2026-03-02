@@ -1,5 +1,17 @@
 const commands = [
   {
+    name: "gyst setup",
+    description: "Interactive setup wizard — up and running in 2 minutes",
+    example: "gyst setup",
+    color: "text-emerald-400",
+    bgColor: "bg-emerald-400/10",
+    details: [
+      "Choose from 6 AI providers with guided setup",
+      "Validates your API key before saving",
+      "Configure default model and preferences",
+    ],
+  },
+  {
     name: "gyst git",
     description: "Translate natural language to git commands",
     example: 'gyst git "squash the last 3 commits"',
@@ -9,6 +21,42 @@ const commands = [
       "Understands your repo context (branch, status, remotes)",
       "Warns about destructive commands",
       "Shows alternatives and confirms before executing",
+    ],
+  },
+  {
+    name: "gyst commit",
+    description: "AI-generated commit messages from staged changes",
+    example: "gyst commit --all",
+    color: "text-teal-400",
+    bgColor: "bg-teal-400/10",
+    details: [
+      "Conventional Commits format (feat, fix, refactor, etc.)",
+      "Accept, edit in $EDITOR, or cancel",
+      "Analyzes diffs for accurate descriptions",
+    ],
+  },
+  {
+    name: "gyst pr",
+    description: "Generate PR descriptions from branch changes",
+    example: "gyst pr --copy",
+    color: "text-indigo-400",
+    bgColor: "bg-indigo-400/10",
+    details: [
+      "Auto-detects base branch (main/master)",
+      "Summary, Changes, and Testing checklist",
+      "Copy to clipboard or create via GitHub CLI",
+    ],
+  },
+  {
+    name: "gyst changelog",
+    description: "Generate changelogs from git history",
+    example: "gyst changelog --since v0.1.0",
+    color: "text-amber-400",
+    bgColor: "bg-amber-400/10",
+    details: [
+      "Keep a Changelog format (Added/Changed/Fixed/Removed)",
+      "Auto-detects last git tag as range start",
+      "Prepends to existing CHANGELOG.md",
     ],
   },
   {
@@ -91,7 +139,7 @@ export function Commands() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-foreground md:text-4xl">
-            7 commands. Infinite time saved.
+            11 commands. Infinite time saved.
           </h2>
           <p className="mt-4 text-lg text-muted max-w-2xl mx-auto">
             Every command is designed to do one thing well, with beautiful output and smart defaults.

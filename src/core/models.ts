@@ -73,6 +73,9 @@ export const COMMAND_DEFAULTS: Record<
   standup: { model: "claude-sonnet", temperature: 0.3 },
   readme: { model: "claude-sonnet", temperature: 0.4 },
   explain: { model: "claude-sonnet", temperature: 0.2 },
+  commit: { model: "claude-sonnet", temperature: 0.2 },
+  pr: { model: "claude-sonnet", temperature: 0.3 },
+  changelog: { model: "claude-sonnet", temperature: 0.2 },
 };
 
 export function resolveModel(alias: string): ModelDef {

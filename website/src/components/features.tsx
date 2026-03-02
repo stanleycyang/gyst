@@ -1,5 +1,11 @@
 const features = [
   {
+    icon: "🚀",
+    title: "2-Minute Setup",
+    description:
+      "Interactive setup wizard gets you running instantly. Validates your API key, sets defaults, and configures preferences — all guided.",
+  },
+  {
     icon: "🧠",
     title: "Multi-Provider AI",
     description:

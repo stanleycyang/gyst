@@ -81,6 +81,17 @@ describe("config storage", () => {
     expect(config.keys?.openai).toBe("sk-oai-456");
   });
 
+  it("hasAnyApiKey returns false when no keys set", async () => {
+    const { hasAnyApiKey } = await loadConfig();
+    expect(hasAnyApiKey()).toBe(false);
+  });
+
+  it("hasAnyApiKey returns true when a key is set", async () => {
+    const { hasAnyApiKey, setApiKey } = await loadConfig();
+    setApiKey("anthropic", "sk-test");
+    expect(hasAnyApiKey()).toBe(true);
+  });
+
   it("handles corrupted config file gracefully", async () => {
     const { writeFileSync } = await import("node:fs");
     mkdirSync(join(testHome, ".gyst"), { recursive: true });

@@ -1,5 +1,6 @@
 import chalk from "chalk";
 import { Command } from "commander";
+import { hasAnyApiKey } from "../storage/config.js";
 
 const VERSION = "0.1.0";
 
@@ -31,6 +32,18 @@ program
   .option("--no-color", "Disable colors")
   .option("-v, --verbose", "Verbose output");
 
+// --- gyst setup ---
+program
+  .command("setup")
+  .description("Interactive setup wizard for API keys and preferences")
+  .option("--provider <provider>", "Provider for non-interactive mode")
+  .option("--key <key>", "API key for non-interactive mode")
+  .option("--non-interactive", "Run without prompts")
+  .action(async (cmdOpts) => {
+    const { setupCommand } = await import("./commands/setup.js");
+    await setupCommand(cmdOpts);
+  });
+
 // --- gyst git ---
 program
   .command("git")
@@ -40,6 +53,48 @@ program
     const { gitCommand } = await import("./commands/git.js");
     const instruction = instructionParts.join(" ");
     await gitCommand(instruction, { ...program.opts(), ...cmdOpts });
+  });
+
+// --- gyst commit ---
+program
+  .command("commit")
+  .description("Generate AI-powered commit messages from staged changes")
+  .option("-a, --all", "Stage all changes before committing")
+  .option("--short", "Subject line only, no body")
+  .action(async (cmdOpts) => {
+    const { commitCommand } = await import("./commands/commit.js");
+    await commitCommand({ ...program.opts(), ...cmdOpts });
+  });
+
+// --- gyst pr ---
+program
+  .command("pr")
+  .description("Generate AI-powered PR descriptions from branch changes")
+  .option("-b, --base <branch>", "Base branch to compare against")
+  .option("--copy", "Copy to clipboard without asking")
+  .option("--draft", "Mark as draft PR")
+  .option("--open", "Create PR via GitHub CLI")
+  .action(async (cmdOpts) => {
+    const { prCommand } = await import("./commands/pr.js");
+    await prCommand({ ...program.opts(), ...cmdOpts });
+  });
+
+// --- gyst changelog ---
+program
+  .command("changelog")
+  .description("Generate a changelog from git history")
+  .option("--since <ref>", "Start from tag, date, or commit hash")
+  .option("--version <version>", "Version number for the changelog header")
+  .option("-o, --output <file>", "Output file (default: CHANGELOG.md)")
+  .option(
+    "--format <format>",
+    "Output format: keepachangelog, simple, json",
+    "keepachangelog",
+  )
+  .option("--dry-run", "Print to stdout without writing file")
+  .action(async (cmdOpts) => {
+    const { changelogCommand } = await import("./commands/changelog.js");
+    await changelogCommand({ ...program.opts(), ...cmdOpts });
   });
 
 // --- gyst review ---
@@ -157,6 +212,17 @@ program
 if (process.argv.length <= 2) {
   program.outputHelp();
   process.exit(0);
+}
+
+// First-run detection: warn if no API keys are configured
+const command = process.argv[2];
+const skipKeyCheck = ["setup", "config", "--help", "-h", "--version", "-V"];
+if (command && !skipKeyCheck.includes(command) && !hasAnyApiKey()) {
+  console.log(
+    chalk.yellow(
+      "\n  No API keys configured. Run `gyst setup` to get started.\n",
+    ),
+  );
 }
 
 program.parse();

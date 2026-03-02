@@ -80,6 +80,18 @@ export async function getDetailedGitLog(since: string): Promise<string> {
 }
 
 /**
+ * Get the most recent git tag, if any.
+ */
+export async function getLastTag(): Promise<string | null> {
+  try {
+    const tag = await exec("git describe --tags --abbrev=0");
+    return tag.trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Get a summary of changes for standup (insertions/deletions).
  */
 export async function getGitStats(since: string): Promise<{

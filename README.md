@@ -18,7 +18,7 @@
 <h3 align="center">Get your sh*t together.</h3>
 <p align="center">
   <strong>AI-powered developer toolkit for your terminal.</strong><br />
-  7 commands that save you hours every week.
+  11 commands that save you hours every week.
 </p>
 
 <p align="center">
@@ -36,13 +36,24 @@
 **gyst** is an all-in-one AI developer CLI that lives in your terminal. It translates natural language to git commands, reviews your code with auto-fix, roasts bad code, explains cryptic errors, generates standups from git history, writes READMEs, and explains codebases — all powered by the AI provider of your choice.
 
 ```bash
+# Interactive setup — get started in 2 minutes
+$ gyst setup
+
 # Translate English to git
 $ gyst git "undo my last commit but keep the changes"
 🔧 git reset --soft HEAD~1
 
+# AI-generated commit messages
+$ gyst commit
+📝 feat(auth): add OAuth2 login flow
+
 # AI code review with one-click fixes
 $ gyst review src/ --fix
 🔴 SQL Injection in auth.ts:42  →  auto-fixed ✓
+
+# Generate PR descriptions
+$ gyst pr
+📋 Add OAuth2 Authentication — Summary, Changes, Testing checklist
 
 # Get roasted
 $ gyst roast index.js --severity brutal
@@ -55,6 +66,10 @@ $ npm run build 2>&1 | gyst wtf
 # Generate standup from git history
 $ gyst standup --format slack
 📋 *What I did:* Implemented auth flow, fixed 3 bugs...
+
+# Generate changelog from git history
+$ gyst changelog --since v0.1.0
+📋 ## [0.2.0] — Added, Changed, Fixed sections
 ```
 
 ## Installation
@@ -75,22 +90,46 @@ yarn global add gyst-ai
 ## Quick Start
 
 ```bash
-# 1. Set your API key (pick any provider)
+# 1. Interactive setup (recommended)
+gyst setup
+
+# Or set your API key manually
 export ANTHROPIC_API_KEY=sk-ant-...
-# or
-gyst config set key anthropic sk-ant-...
 
 # 2. Start using it
 gyst git "show me what changed this week"
+gyst commit
 gyst review src/
+gyst pr
 gyst roast app.js
 gyst wtf "ECONNREFUSED 127.0.0.1:5432"
 gyst standup
+gyst changelog
 gyst readme --dry-run
 gyst explain src/core/
 ```
 
 ## Commands
+
+### `gyst setup` — Interactive Setup Wizard
+
+Get up and running in under 2 minutes. Walks you through provider selection, API key configuration, model choice, and preferences.
+
+```bash
+$ gyst setup
+
+# Non-interactive mode for CI/scripts
+$ gyst setup --provider anthropic --key sk-ant-... --non-interactive
+```
+
+**Features:**
+- Choose from 6 AI providers (Anthropic, OpenAI, Google, Groq, DeepSeek, Ollama)
+- Validates your API key before saving
+- Sets default model and preferences
+- Add multiple providers in one session
+- First-run detection: prompts you to run `gyst setup` if no keys are configured
+
+---
 
 ### `gyst git` — Natural Language Git
 
@@ -110,6 +149,87 @@ $ gyst git "squash the last 3 commits"
 - Warns about destructive commands (requires typing `yes` instead of `Y`)
 - Shows alternative commands when applicable
 - Strips markdown fences from AI response for reliable parsing
+
+---
+
+### `gyst commit` — AI-Generated Commit Messages
+
+Analyzes your staged changes and generates a conventional commit message. Accept, edit in `$EDITOR`, or cancel.
+
+```bash
+# Generate commit message from staged changes
+$ gyst commit
+
+# Stage everything and commit
+$ gyst commit --all
+
+# Subject line only (no body)
+$ gyst commit --short
+```
+
+**Features:**
+- Conventional Commits format (`feat|fix|refactor|docs|test|chore`)
+- Accept / Edit / Cancel flow
+- Opens `$EDITOR` for manual editing
+- Truncates large diffs to stay within context limits
+
+---
+
+### `gyst pr` — AI-Generated PR Descriptions
+
+Generates a complete PR description from your branch's commits and diffs.
+
+```bash
+# Generate PR description
+$ gyst pr
+
+# Specify base branch
+$ gyst pr --base develop
+
+# Copy to clipboard
+$ gyst pr --copy
+
+# Create PR via GitHub CLI
+$ gyst pr --open
+
+# Mark as draft
+$ gyst pr --draft
+```
+
+**Features:**
+- Auto-detects base branch (main/master)
+- Structured output: Summary, Changes, Testing checklist
+- Clipboard support (macOS, Linux, Windows)
+- Direct `gh pr create` integration with `--open`
+
+---
+
+### `gyst changelog` — Generate Changelogs
+
+Generates a changelog from your git history in Keep a Changelog format.
+
+```bash
+# Generate from last tag to HEAD
+$ gyst changelog
+
+# From a specific tag/commit
+$ gyst changelog --since v0.1.0
+
+# Set version number
+$ gyst changelog --version 1.0.0
+
+# Preview without writing
+$ gyst changelog --dry-run
+
+# JSON output
+$ gyst changelog --format json
+```
+
+**Features:**
+- Auto-detects the last git tag as range start
+- Keep a Changelog format (Added/Changed/Fixed/Removed/Security)
+- Prepends to existing CHANGELOG.md
+- JSON output for automation
 
 ---
 
@@ -357,7 +477,11 @@ src/
 ├── cli/
 │   ├── index.ts              # Commander.js setup, all commands
 │   └── commands/             # One file per command
+│       ├── setup.ts          # Interactive setup wizard
 │       ├── git.ts            # Natural language → git
+│       ├── commit.ts         # AI commit messages
+│       ├── pr.ts             # AI PR descriptions
+│       ├── changelog.ts      # Changelog generation
 │       ├── review.ts         # Code review + auto-fix
 │       ├── roast.ts          # Code roasting
 │       ├── wtf.ts            # Error explanation
@@ -369,13 +493,15 @@ src/
 │   ├── types.ts              # All TypeScript interfaces
 │   ├── ai.ts                 # Unified AI client (Vercel AI SDK)
 │   ├── models.ts             # Model registry + aliases
+│   ├── validate-key.ts       # API key validation
 │   ├── context.ts            # Project context detection
 │   └── git-context.ts        # Git repo state gathering
 ├── prompts/                  # System prompts for each command
 ├── ui/
 │   ├── theme.ts              # Chalk color theme
 │   ├── spinner.ts            # Ora spinner wrapper
-│   └── box.ts                # Boxen box wrapper
+│   ├── box.ts                # Boxen box wrapper
+│   └── prompt.ts             # Interactive prompts (choice, input, confirm)
 ├── utils/
 │   ├── exec.ts               # Shell execution
 │   ├── detect-project.ts     # Framework detection
@@ -391,7 +517,7 @@ src/
 - **CLI Framework:** Commander.js
 - **Terminal UI:** chalk 5 + boxen 8 + ora 8
 - **AI:** [Vercel AI SDK](https://sdk.vercel.ai/) (`ai` + provider packages)
-- **Testing:** Vitest with v8 coverage (182 tests, 96%+ coverage)
+- **Testing:** Vitest with v8 coverage (242 tests, 96%+ coverage)
 - **Linting:** Biome
 
 ## Development
@@ -439,19 +565,19 @@ pnpm build     # Production build
 
 ## Testing
 
-182 tests across 26 test suites with 96%+ statement coverage.
+242 tests across 35 test suites with 96%+ statement coverage.
 
 ```
- Test Files  26 passed (26)
-      Tests  182 passed (182)
+ Test Files  35 passed (35)
+      Tests  242 passed (242)
 
  % Coverage report from v8
- All files     | 96.07% Stmts | 86.37% Branch | 100% Funcs | 96.07% Lines
+ All files     | 96%+ Stmts | 86%+ Branch | 100% Funcs | 96%+ Lines
 ```
 
 Tests cover:
-- All 7 system prompts
-- All 8 CLI commands (with mocked AI calls)
+- All 10 system prompts
+- All 12 CLI commands (with mocked AI calls)
 - Core modules: model resolution, AI client, project context, git context
 - Utils: shell exec, project detection, file tree generation
 - Storage: config read/write/update, API key management
